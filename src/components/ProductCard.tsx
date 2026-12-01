@@ -14,13 +14,16 @@ export default function ProductCard({ p, i = 0, ratio = "aspect-[3/4]", hover = 
   const wished = ready && wishlist.includes(p.id);
   const main = p.colors[0].images[0];
   const alt = p.colors[0].images[1] ?? p.colors[1]?.images[0];
+  // Single-photo products still get a visible hover state: a close detail crop of the same photo.
+  const detail = !alt;
   const col = COLLECTIONS[p.collection - 1];
   return (
     <div className="pcard group relative">
       <TLink href={`/product/${p.slug}`} className="block">
         <div className={`ph ${ratio}`}>
           <img loading="lazy" decoding="async" src={main} alt={p.name} className="pimg" />
-          {hover && alt && <img loading="lazy" decoding="async" src={alt} alt="" className="alt" />}
+          {hover && alt && <img loading="eager" decoding="async" src={alt} alt="" className="alt" />}
+          {hover && detail && <img loading="eager" decoding="async" src={main} alt="" className="alt alt-detail" />}
           <div className="absolute left-3 top-3 flex gap-2">
             {p.isNew && <span className="eyebrow bg-ink text-chalk px-2.5 py-1.5 text-[9px]">New</span>}
             {p.soldOut.length >= p.sizes.length && <span className="eyebrow bg-chalk px-2.5 py-1.5 text-[9px]">Sold out</span>}
